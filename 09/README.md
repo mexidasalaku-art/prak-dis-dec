@@ -96,9 +96,104 @@ Lalu tulis query berikut:
 
 ### 1.2 GraphQL Client
 
+```python
+cd /d "D:\Kuliah Mexi\SEMESTER 3\PRAKTIKUM SISTEM TERDISTRIBUSI DAN TERDESENTRALISASI\modul-08\src\graphql\client"
+uv venv
+```
+
+<img width="923" height="124" alt="08" src="https://github.com/user-attachments/assets/42717ca8-b00f-48c1-87f4-0f7fac29a38f" />
+
+#### Pembahasan
+
+```python
+.venv\Scripts\activate
+uv pip install -r requirements.txt
+```
+
+<img width="948" height="344" alt="09" src="https://github.com/user-attachments/assets/e5ba9579-41e9-4be1-9964-f83c2250a44a" />
+
+#### Pembahasan
+
+
+```python
+python graphql-client.py
+```
+
+<img width="946" height="125" alt="10_1 2" src="https://github.com/user-attachments/assets/168efd36-8743-46f6-8e90-ca24a1298eb1" />
+
+#### Pembahasan
+
 ## 2. gRPC
 ### 2.1 gRPC Server
+
+```python
+cd /d "D:\Kuliah Mexi\SEMESTER 3\PRAKTIKUM SISTEM TERDISTRIBUSI DAN TERDESENTRALISASI\modul-08\src\grpc\server"
+uv venv
+```
+
+<img width="479" height="122" alt="11" src="https://github.com/user-attachments/assets/c9753f9e-34a4-4da6-8bb1-86935fa66d77" />
+
+#### Pembahasan
+
+```python
+.venv\Scripts\activate
+uv pip install -r requirements.txt
+```
+
+<img width="472" height="380" alt="12" src="https://github.com/user-attachments/assets/7c127fbd-b200-4834-846b-bd64008ed8bf" />
+
+#### Pembahasan
+
+```python
+python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. service.proto
+dir service_pb2*
+```
+
+<img width="464" height="259" alt="13" src="https://github.com/user-attachments/assets/33774200-f446-48b4-9f95-4c05df71a509" />
+
+#### Pembahasan
+
+Jalankan server:
+```python
+python server.py
+```
+
+Keluaran yang diharapkan:
+
+<img width="463" height="68" alt="14_2 1" src="https://github.com/user-attachments/assets/f7331fb4-f13c-446e-91d6-eaa5662fd006" />
+
+#### Pembahasan
+
+
 ### 2.2 gRPC Client
+
+```python
+cd /d "D:\Kuliah Mexi\SEMESTER 3\PRAKTIKUM SISTEM TERDISTRIBUSI DAN TERDESENTRALISASI\modul-08\src\grpc\client"
+uv venv
+```
+
+<img width="468" height="121" alt="15" src="https://github.com/user-attachments/assets/a53cbcda-9594-4a68-8668-ae749acf3bee" />
+
+#### Pembahasan
+
+```python
+.venv\Scripts\activate
+uv pip install -r requirements.txt
+```
+
+<img width="466" height="276" alt="16" src="https://github.com/user-attachments/assets/7cdac18c-a4ea-41ba-8d63-7e252458ec30" />
+
+#### Pembahasan
+
+```python
+python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. service.proto
+python client.py
+```
+
+<img width="473" height="262" alt="17_2 2" src="https://github.com/user-attachments/assets/c355b438-496b-40a8-86fc-609111a94b4e" />
+
+#### Pembahasan
+
 
 ---
 # TUGAS
