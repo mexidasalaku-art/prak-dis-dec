@@ -18,8 +18,8 @@
 
 ---
 #  PEMBAHASAN PRAKTIKUM
-## Persiapan
-### 1. Pin Python dengan uv
+## 0. Persiapan
+### 0.1 Pin Python dengan uv
 ```python
 cd C:\praktikum\modul-08
 uv python list
