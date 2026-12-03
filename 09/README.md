@@ -13,8 +13,24 @@
 
 #  TUJUAN PRAKTIKUM
 
+- Memahami konsep arsitektur microservices pada sistem terdistribusi, yaitu frontend yang meminta layanan ke backend berupa service.
+- Membangun server GraphQL dengan pustaka Strawberry yang mengambil data dari database SQLite.
+- Mengakses server GraphQL melalui GraphQL Explorer dan melalui script client menggunakan pustaka gql.
+- Memahami cara kerja gRPC dan Protocol Buffers, mulai dari mendefinisikan service.proto sampai - mengompilasinya menjadi stub.
+- Membangun gRPC server dan client untuk mengambil data berdasarkan id, termasuk menangani data yang tidak ditemukan.
+- Mengelola lingkungan kerja Python dengan uv dan virtual environment di tiap direktori.
+
 ---
 #  DASAR TEORI
+<p align="justify">Microservices. Microservices adalah arsitektur yang memecah perangkat lunak menjadi beberapa layanan kecil yang berdiri sendiri dan berkomunikasi lewat jaringan. Frontend (UI/UX) menjadi titik interaksi dengan pengguna, lalu meminta layanan ke backend yang berupa service. Layanan seperti itu umumnya dibuat dengan REST API, GraphQL, atau gRPC (Newman, 2021).</p>
+
+<p align="justify">GraphQL. GraphQL adalah spesifikasi query language untuk API di sisi server. Berbeda dengan REST yang mengandalkan banyak endpoint dengan bentuk respons tetap, GraphQL biasanya memakai satu endpoint, dan client menentukan sendiri field apa yang ingin diambil. Karena itu respons hanya berisi data yang diminta (GraphQL Foundation, 2021). Pada praktikum ini server dibuat dengan Strawberry, pustaka Python yang mendefinisikan skema lewat anotasi tipe, sedangkan client memakai pustaka gql.</p>
+
+<p align="justify">gRPC dan Protocol Buffers. gRPC (gRPC Remote Procedure Calls) adalah mekanisme komunikasi antara dua node yang memakai Protocol Buffers sebagai format serialisasi data. Struktur pesan dan layanan didefinisikan dalam file .proto, lalu dikompilasi menjadi stub yang dipakai server maupun client. Karena itu file proto dan hasil kompilasi di kedua sisi harus sama (gRPC Authors, 2024). Komunikasi berjalan di atas HTTP/2, dan kegagalan dilaporkan dengan kode status seperti NOT_FOUND.</p>
+
+<p align="justify">SQLite dan SQLModel. SQLite adalah database relasional yang disimpan dalam satu file. SQLModel dipakai untuk memetakan tabel ke kelas Python sehingga data bisa dibaca lewat select tanpa menulis SQL manual (Ramírez, 2024).</p>
+
+<p align="justify">uv dan virtual environment. uv adalah pengelola paket dan versi Python. Virtual environment memisahkan dependensi tiap direktori kerja supaya paket antarproyek tidak saling bentrok (Astral, 2024).</p>
 
 ---
 #  PEMBAHASAN PRAKTIKUM
@@ -200,9 +216,18 @@ python client.py
 
 ---
 # KESIMPULAN
+<p align="justify">Berdasarkan praktikum yang telah dilakukan, server GraphQL berhasil dibangun menggunakan Strawberry dan mampu mengambil data dari database SQLite, lalu melayaninya melalui satu endpoint. Data tersebut dapat diakses baik melalui GraphQL Explorer maupun melalui script client berbasis gql, dan client hanya menerima field yang dituliskan pada query. Pada bagian gRPC, server dan client berhasil berkomunikasi menggunakan stub hasil kompilasi service.proto. Praktikum ini menunjukkan bahwa file proto di sisi server dan client harus identik, dan bahwa permintaan terhadap id yang tidak ada ditangani dengan baik karena server mengembalikan StatusCode.NOT_FOUND. Kedua pendekatan sama-sama melayani data dari sumber yang sama, tetapi dengan karakter yang berbeda: GraphQL lebih fleksibel karena client menentukan sendiri data yang diminta, sedangkan gRPC lebih ketat karena kontrak layanan dan tipe datanya ditetapkan lebih dulu dalam file proto. Selain itu, penggunaan satu virtual environment untuk setiap direktori membuat dependensi tiap bagian terpisah dengan rapi, dengan catatan environment harus diaktifkan terlebih dahulu sebelum paket dipasang atau program dijalankan.</p>
 
 ---
 # REFERENSI
+- Astral. (2024). uv: An extremely fast Python package and project manager. https://docs.astral.sh/uv/
+- GraphQL Foundation. (2021). GraphQL specification. https://spec.graphql.org/
+- gRPC Authors. (2024). Introduction to gRPC. https://grpc.io/docs/what-is-grpc/introduction/
+- Newman, S. (2021). Building microservices: Designing fine-grained systems (2nd ed.). O'Reilly Media.
+- Ramírez, S. (2024). SQLModel documentation. https://sqlmodel.tiangolo.com/
+- Scandiweb. What is GraphQL API and how does it work? https://scandiweb.com/blog/what-is-graphql-api-how-does-it-work/
+- Strawberry GraphQL. Strawberry documentation. https://strawberry.rocks/
+- gql. GraphQL client for Python. https://github.com/graphql-python/gql
 
 
 
