@@ -18,6 +18,15 @@
 
 ---
 #  PEMBAHASAN PRAKTIKUM
+## Persiapan
+### 1. Pin Python dengan uv
+```python
+cd C:\praktikum\modul-08
+uv python list
+uv python pin 3.14 --managed-python
+type .python-version
+```
+
 ## 1. GraphQL
 ### 1.1 GraphQL Server
 ### 1.2 GraphQL Client
