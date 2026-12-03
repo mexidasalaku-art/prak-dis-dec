@@ -18,6 +18,13 @@
 
 ---
 #  PEMBAHASAN PRAKTIKUM
+## 1. GraphQL
+### 1.1 GraphQL Server
+### 1.2 GraphQL Client
+
+## 2. gRPC
+### 2.1 gRPC Server
+### 2.2 gRPC Client
 
 ---
 # TUGAS
