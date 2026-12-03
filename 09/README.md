@@ -22,15 +22,20 @@
 
 ---
 #  DASAR TEORI
-<p align="justify">Microservices. Microservices adalah arsitektur yang memecah perangkat lunak menjadi beberapa layanan kecil yang berdiri sendiri dan berkomunikasi lewat jaringan. Frontend (UI/UX) menjadi titik interaksi dengan pengguna, lalu meminta layanan ke backend yang berupa service. Layanan seperti itu umumnya dibuat dengan REST API, GraphQL, atau gRPC (Newman, 2021).</p>
+#### Microservices.
+<p align="justify">Microservices adalah arsitektur yang memecah perangkat lunak menjadi beberapa layanan kecil yang berdiri sendiri dan berkomunikasi lewat jaringan. Frontend (UI/UX) menjadi titik interaksi dengan pengguna, lalu meminta layanan ke backend yang berupa service. Layanan seperti itu umumnya dibuat dengan REST API, GraphQL, atau gRPC (Newman, 2021).</p>
 
-<p align="justify">GraphQL. GraphQL adalah spesifikasi query language untuk API di sisi server. Berbeda dengan REST yang mengandalkan banyak endpoint dengan bentuk respons tetap, GraphQL biasanya memakai satu endpoint, dan client menentukan sendiri field apa yang ingin diambil. Karena itu respons hanya berisi data yang diminta (GraphQL Foundation, 2021). Pada praktikum ini server dibuat dengan Strawberry, pustaka Python yang mendefinisikan skema lewat anotasi tipe, sedangkan client memakai pustaka gql.</p>
+#### GraphQL
+<p align="justify">GraphQL adalah spesifikasi query language untuk API di sisi server. Berbeda dengan REST yang mengandalkan banyak endpoint dengan bentuk respons tetap, GraphQL biasanya memakai satu endpoint, dan client menentukan sendiri field apa yang ingin diambil. Karena itu respons hanya berisi data yang diminta (GraphQL Foundation, 2021). Pada praktikum ini server dibuat dengan Strawberry, pustaka Python yang mendefinisikan skema lewat anotasi tipe, sedangkan client memakai pustaka gql.</p>
 
-<p align="justify">gRPC dan Protocol Buffers. gRPC (gRPC Remote Procedure Calls) adalah mekanisme komunikasi antara dua node yang memakai Protocol Buffers sebagai format serialisasi data. Struktur pesan dan layanan didefinisikan dalam file .proto, lalu dikompilasi menjadi stub yang dipakai server maupun client. Karena itu file proto dan hasil kompilasi di kedua sisi harus sama (gRPC Authors, 2024). Komunikasi berjalan di atas HTTP/2, dan kegagalan dilaporkan dengan kode status seperti NOT_FOUND.</p>
+#### gRPC dan Protocol Buffers
+<p align="justify">gRPC (gRPC Remote Procedure Calls) adalah mekanisme komunikasi antara dua node yang memakai Protocol Buffers sebagai format serialisasi data. Struktur pesan dan layanan didefinisikan dalam file .proto, lalu dikompilasi menjadi stub yang dipakai server maupun client. Karena itu file proto dan hasil kompilasi di kedua sisi harus sama (gRPC Authors, 2024). Komunikasi berjalan di atas HTTP/2, dan kegagalan dilaporkan dengan kode status seperti NOT_FOUND.</p>
 
-<p align="justify">SQLite dan SQLModel. SQLite adalah database relasional yang disimpan dalam satu file. SQLModel dipakai untuk memetakan tabel ke kelas Python sehingga data bisa dibaca lewat select tanpa menulis SQL manual (Ramírez, 2024).</p>
+#### SQLite dan SQLModel
+<p align="justify">SQLite adalah database relasional yang disimpan dalam satu file. SQLModel dipakai untuk memetakan tabel ke kelas Python sehingga data bisa dibaca lewat select tanpa menulis SQL manual (Ramírez, 2024).</p>
 
-<p align="justify">uv dan virtual environment. uv adalah pengelola paket dan versi Python. Virtual environment memisahkan dependensi tiap direktori kerja supaya paket antarproyek tidak saling bentrok (Astral, 2024).</p>
+#### uv dan virtual environment
+<p align="justify">uv adalah pengelola paket dan versi Python. Virtual environment memisahkan dependensi tiap direktori kerja supaya paket antarproyek tidak saling bentrok (Astral, 2024).</p>
 
 ---
 #  PEMBAHASAN PRAKTIKUM
