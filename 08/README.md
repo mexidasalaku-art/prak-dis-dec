@@ -12,7 +12,7 @@
 ---
 
 #  TUJUAN PRAKTIKUM
-
+ 
 1.  Menyiapkan lingkungan kerja Python yang terisolasi menggunakan uv, mencakup instalasi Python, pin versi, pembuatan virtual environment, dan pengelolaan paket.
 2.  Menginstal SQLite dan membuat basis data beserta tabel produk dengan tipe data INT, CHAR, VARCHAR, BOOLEAN, dan FLOAT, serta satu primary key.
 3.  Mengisi tabel dengan 5 data menggunakan script Python.
