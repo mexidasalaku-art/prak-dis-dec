@@ -51,6 +51,8 @@ docker run -d --name yb-node1 --net yb-net -p 15433:15433 -p 5433:5433 -p 7000:7
 ```
 #### Pembahasan
 
+<p align="justify">Node pertama berhasil dijalankan. Kode panjang di bawah perintah adalah ID container yb-node1, tanda bahwa container sudah berjalan di latar belakang (-d) dan terhubung ke jaringan yb-net. Opsi --advertise_address=yb-node1 membuat node lain bisa menemukannya lewat nama, sedangkan --cloud_location menandai lokasi (zona) node ini untuk keperluan replikasi antar zona. Sebelum lanjut, tunggu sekitar 30 detik lalu cek dengan docker ps atau docker logs yb-node1 sampai node benar-benar siap. Setelah itu, jalankan node kedua dengan --join=yb-node1, dan beri lokasi zona yang berbeda (misalnya us-east-2b) agar cluster tersebar di beberapa zona.</p>
+
 #### Node 2
 
 ```python
