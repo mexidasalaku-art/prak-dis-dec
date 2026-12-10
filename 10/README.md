@@ -19,6 +19,81 @@
 
 ---
 #  PEMBAHASAN PRAKTIKUM
+## 1. Instalasi
+
+```python
+docker pull yugabytedb/yugabyte:2025.2.3.0-b149
+docker network create yb-net
+```
+<img width="467" height="149" alt="01" src="https://github.com/user-attachments/assets/2db337ec-b3d5-472e-806b-9c702066db8f" />
+
+#### Pembahasan
+
+
+## 2. Buat Kluster
+#### Node 1
+```python
+docker run -d --name yb-node1 --net yb-net -p 15433:15433 -p 5433:5433 -p 7000:7000 -p 9000:9000 -p 9042:9042 yugabytedb/yugabyte:2025.2.3.0-b149 bin/yugabyted start --background=false --base_dir=/home/yugabyte/var/node1 --advertise_address=yb-node1 --cloud_location=aws.us-east-2.us-east-2a
+```
+
+```python
+7accc4a8b2142e067a8e8b916ee4bca6749fd540e75519fa2a94bae6462575a7
+```
+#### Pembahasan
+
+#### Node 2
+
+```python
+docker run -d --name yb-node2 --net yb-net yugabytedb/yugabyte:2025.2.3.0-b149 bin/yugabyted start --background=false --base_dir=/home/yugabyte/var/node2 --advertise_address=yb-node2 --cloud_location=aws.us-east-2.us-east-2b --join=yb-node1
+```
+
+```python
+389fad79ddf8fa8c6020cdfadac05e6ada40eb51abdd1fb44c6971bd0a7d47cf
+```
+
+#### Pembahasan
+
+#### Node 3
+
+```python
+docker run -d --name yb-node3 --net yb-net yugabytedb/yugabyte:2025.2.3.0-b149 bin/yugabyted start --background=false --base_dir=/home/yugabyte/var/node3 --advertise_address=yb-node3 --cloud_location=aws.us-east-2.us-east-2c --join=yb-node1
+```
+
+```python
+e759c9d3a5ec0fa0cffee719c4006fa9a1cb68b150ca692651e8df285e4516b5
+```
+
+#### Pembahasan
+
+### Cek Status Node
+
+```python
+docker exec yb-node1 bin/yugabyted status --base_dir=/home/yugabyte/var/node1
+docker exec yb-node2 bin/yugabyted status --base_dir=/home/yugabyte/var/node2
+docker exec yb-node3 bin/yugabyted status --base_dir=/home/yugabyte/var/node3
+```python
+
+#### Node 1
+
+<img width="738" height="242" alt="02" src="https://github.com/user-attachments/assets/f71df1b4-d835-4e51-9aa4-a6e017614cfe" />
+
+#### Pembahasan
+
+#### Node 2
+
+<img width="731" height="234" alt="03_Cek Status_Node 2" src="https://github.com/user-attachments/assets/4782ce78-29b8-449b-a3fa-b9b6e03e956a" />
+
+#### Pembahasan
+
+#### Node 3
+
+<img width="733" height="233" alt="04_Cek Status_Node 3" src="https://github.com/user-attachments/assets/9f886bbd-60d8-48f7-80a5-2cee2b05d5a9" />
+
+#### Pembahasan
+
+
+## 3. 
+## 4.
 ---
 
 # TUGAS
