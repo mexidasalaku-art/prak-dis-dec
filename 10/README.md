@@ -125,6 +125,86 @@ Membuka UI web : http://localhost:15433
 docker exec -it yb-node1 bin/ysqlsh -h yb-node1 -U yugabyte -d yugabyte
 ```
 
+<img width="574" height="50" alt="07" src="https://github.com/user-attachments/assets/d8f328d4-4b54-4acf-b30e-006bad7c4265" />
+
+#### Pembahasan
+---
+
+Di dalam ysqlsh, jalankan kode dibawah ini:
+
+```python
+\timing on
+
+CREATE TABLE user_range (id INT, name VARCHAR(50), PRIMARY KEY(id ASC));
+INSERT INTO user_range VALUES (1,'user range 1'),(2,'user range 2'),(3,'user range 3'),(4,'user range 4'),(5,'user range 5'),(6,'user range 6');
+SELECT * FROM user_range;
+
+CREATE TABLE users (user_id INT, username VARCHAR, PRIMARY KEY (user_id ASC)) SPLIT AT VALUES ((3), (6), (9));
+INSERT INTO users VALUES (1,'user 1'),(2,'user 2'),(3,'user 3'),(4,'user 4'),(5,'user 5'),(6,'user 6');
+
+SELECT * FROM yb_table_properties('user_range'::regclass);
+SELECT * FROM yb_table_properties('users'::regclass);
+
+EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM user_range;
+EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM user_range WHERE id=1;
+EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM user_range WHERE id > 2 AND id < 6;
+
+CREATE TABLE user_hash (id INT, name VARCHAR, PRIMARY KEY(id HASH));
+INSERT INTO user_hash VALUES (1,'user hash 1'),(2,'user hash 2'),(3,'user hash 3'),(4,'user hash 4'),(5,'user hash 5'),(6,'user hash 6');
+SELECT * FROM user_hash;
+
+EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM user_hash;
+EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM user_hash WHERE id=1;
+EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM user_hash WHERE id>2 AND id<6;
+
+\q
+```
+<img width="951" height="292" alt="08" src="https://github.com/user-attachments/assets/a22553a5-a3ae-472e-a627-139467b0bb9f" />
+
+#### Pembahasan
+
+---
+
+<img width="792" height="380" alt="09" src="https://github.com/user-attachments/assets/f21038e4-e5bd-464a-b3d6-d2ffb45ae61d" />
+
+#### Pembahasan
+---
+
+<img width="534" height="364" alt="10" src="https://github.com/user-attachments/assets/6fb45c95-9f19-43c7-a1d7-9d5f39709f8a" />
+
+#### Pembahasan
+---
+
+<img width="602" height="377" alt="11" src="https://github.com/user-attachments/assets/0ba2ccc5-38c2-4a8e-b894-7670dbe7b67f" />
+
+#### Pembahasan
+---
+
+<img width="643" height="380" alt="12" src="https://github.com/user-attachments/assets/18b0d1fd-f9d9-48a9-90d6-a800ff59828e" />
+
+#### Pembahasan
+---
+
+<img width="936" height="262" alt="13" src="https://github.com/user-attachments/assets/4f0c0629-0511-481e-9ec8-55e93d4c35bf" />
+
+#### Pembahasan
+---
+
+<img width="531" height="353" alt="14" src="https://github.com/user-attachments/assets/4e936159-39f8-4428-98f7-4b00eaedb77d" />
+
+#### Pembahasan
+---
+
+<img width="575" height="362" alt="15" src="https://github.com/user-attachments/assets/f1c86d47-3191-49b6-bcc7-3bf4a8fa4f76" />
+
+#### Pembahasan
+---
+
+<img width="605" height="376" alt="16" src="https://github.com/user-attachments/assets/f7c9ec42-1b4b-4022-902b-3074854de311" />
+
+#### Pembahasan
+
+
 
 ## 4. Shutdown YugabyteDB
 
@@ -135,9 +215,18 @@ docker stop yb-node3 yb-node2 yb-node1
 docker ps -a
 ```
 
+<img width="956" height="227" alt="17_shutdown" src="https://github.com/user-attachments/assets/7b3d23bf-b08e-4bc5-a81a-b8099d664bfe" />
+
+#### Pembahasan
+
 ---
 
 # TUGAS
+
+Link sertifikat:
+
+https://github.com/mexidasalaku-art/My_Certificate/tree/main/Sertifikat
+
 ---
 # KESIMPULAN
 
