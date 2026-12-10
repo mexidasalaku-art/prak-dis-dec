@@ -19,6 +19,16 @@
 
 ---
 #  PEMBAHASAN PRAKTIKUM
+## 0. Pengantar
+<img width="869" height="425" alt="00" src="https://github.com/user-attachments/assets/80fb6938-21fb-4613-b6d9-de81535d79bf" />
+
+#### Pembahasan
+
+<img width="959" height="233" alt="0" src="https://github.com/user-attachments/assets/3a233ead-5648-4945-bd55-a510bdfadcb4" />
+
+#### Pembahasan
+
+
 ## 1. Instalasi
 
 ```python
@@ -109,8 +119,22 @@ Membuka UI web : http://localhost:15433
 #### Pembahasan
 
 
-## 3. 
-## 4.
+## 3. Sharding
+
+```python
+docker exec -it yb-node1 bin/ysqlsh -h yb-node1 -U yugabyte -d yugabyte
+```
+
+
+## 4. Shutdown YugabyteDB
+
+Untuk men-shutdown YugabyteDB, gunakan kode ini:
+
+```python
+docker stop yb-node3 yb-node2 yb-node1
+docker ps -a
+```
+
 ---
 
 # TUGAS
