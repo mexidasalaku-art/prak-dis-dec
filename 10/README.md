@@ -71,7 +71,7 @@ e759c9d3a5ec0fa0cffee719c4006fa9a1cb68b150ca692651e8df285e4516b5
 docker exec yb-node1 bin/yugabyted status --base_dir=/home/yugabyte/var/node1
 docker exec yb-node2 bin/yugabyted status --base_dir=/home/yugabyte/var/node2
 docker exec yb-node3 bin/yugabyted status --base_dir=/home/yugabyte/var/node3
-```python
+```
 
 #### Node 1
 
