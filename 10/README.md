@@ -12,10 +12,35 @@
 ---
 
 #  TUJUAN PRAKTIKUM
+- Mengenal konsep data terdistribusi dan basis data terdistribusi sebagai bagian dari sistem terdistribusi.
+- Memasang dan menjalankan YugabyteDB menggunakan Docker di Windows.
+- Membuat kluster tiga node yang replikanya disebar ke beberapa zona agar tahan terhadap kegagalan zona.
+- Mempelajari cara kerja sharding dan tablet, serta perbedaan antara range sharding dan hash sharding.
+- Menilai dampak penyebaran data terhadap eksekusi kueri dengan membaca hasil EXPLAIN.
 
 ---
 #  DASAR TEORI
+#### Data Terdistribusi
 <p align="justify">
+Data terdistribusi berarti data ditempatkan di beberapa komputer yang saling terhubung lewat jaringan, tetapi bagi pengguna tampak seperti satu sistem. Dengan cara ini, sistem bisa tumbuh lebih besar, tetap tersedia, dan tidak lumpuh hanya karena satu mesin bermasalah. Kesulitannya ada pada menjaga data tetap konsisten, mengelola salinan data, dan mengoordinasikan antar-node.</p>
+
+#### Basis Data Terdistribusi
+<p align="justify">Basis data terdistribusi menyimpan data di beberapa lokasi fisik, tetapi semuanya diatur oleh satu sistem manajemen basis data. Ciri utamanya adalah data dipecah (sharding), disalin (replikasi), lokasinya tidak perlu diketahui pengguna, dan layanan tetap berjalan ketika sebagian node mati. Özsu dan Valduriez (2020) menekankan bahwa perancangannya harus menimbang kemandirian tiap lokasi, konsistensi data, dan biaya komunikasi antar-node.</p>
+
+#### YugabyteDB dan Arsitekturnya
+<p align="justify">YugabyteDB adalah basis data SQL terdistribusi berlisensi open source. Lapisan YSQL-nya kompatibel dengan PostgreSQL dan lapisan YCQL-nya kompatibel dengan Cassandra. Arsitekturnya terdiri dari dua lapisan, yaitu query layer yang menerima kueri dan storage layer yang menyimpan data, dan keduanya berjalan di setiap node. Penyimpanan datanya bernama DocDB, yang mereplikasi data dengan protokol Raft. Kluster dibuat dan dipantau memakai alat bantu yugabyted.</p>
+
+#### Node dan Kluster
+<p align="justify">Node adalah satu server (atau container) yang menjalankan proses YugabyteDB dengan direktori data sendiri. Kluster adalah gabungan beberapa node yang bekerja sebagai satu sistem, berbagi metadata, dan saling menyimpan replika data. Node pertama menjadi pembuka kluster, lalu node lain masuk dengan opsi --join yang menunjuk ke node pertama.</p>
+
+#### Sharding dan Tablet
+<p align="justify">Sharding memecah sebuah tabel menjadi potongan-potongan kecil yang disebut tablet, lalu menyebarkannya ke berbagai node. Letak sebuah baris ditentukan oleh primary key-nya, sehingga database bisa langsung menuju tablet yang tepat tanpa membaca seluruh tabel. Tablet juga merupakan unit yang dipindahkan antar-node saat beban diseimbangkan. Satu tabel bisa terdiri dari satu tablet atau lebih, dan jumlahnya bisa dicek dengan yb_table_properties() atau lewat dashboard.</p>
+
+#### Range Sharding dan Hash Sharding
+<p align="justify">Pada range sharding, baris dikelompokkan menurut rentang nilai primary key, sehingga data tetap tersimpan berurutan. Pada hash sharding, primary key lebih dulu diubah menjadi nilai hash, sehingga data tersebar merata tetapi urutan aslinya hilang. Range sharding unggul untuk pencarian rentang, sedangkan hash sharding unggul untuk pencarian satu nilai dan pemerataan beban.</p>
+
+#### Distribusi Data dan Performa Kueri
+<p align="justify">Cara data disebar menentukan berapa banyak tablet yang harus dibuka saat kueri berjalan. Pencarian satu nilai cukup menyentuh satu tablet, pencarian rentang hanya menyentuh tablet yang mencakup rentang itu, dan kueri tanpa filter harus menyentuh semua tablet. Oleh sebab itu, jenis sharding dan primary key perlu dipilih sesuai pola kueri yang paling sering dipakai.</p>
 
 ---
 #  PEMBAHASAN PRAKTIKUM
@@ -138,7 +163,8 @@ docker exec -it yb-node1 bin/ysqlsh -h yb-node1 -U yugabyte -d yugabyte
 <img width="574" height="50" alt="07" src="https://github.com/user-attachments/assets/d8f328d4-4b54-4acf-b30e-006bad7c4265" />
 
 #### Pembahasan
-<p align="justify">
+<p align="justify">Setelah menjalankan perintah tersebut, kamu berhasil masuk ke shell SQL YugabyteDB lewat ysqlsh pada yb-node1, memakai user yugabyte dan database yugabyte. Versi yang muncul adalah 15.12-YB-2025.2.3.0-b0, artinya YSQL di YugabyteDB ini kompatibel dengan PostgreSQL 15. Pesan Type "help" for help. menandakan shell sudah siap dipakai, jadi kamu bisa langsung mengetik perintah SQL, misalnya membuat tabel atau menguji replikasi data.</p>
+
 ---
 
 Di dalam ysqlsh, jalankan kode dibawah ini:
@@ -173,57 +199,63 @@ EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM user_hash WHERE id>2 AND id<6;
 <img width="951" height="292" alt="08" src="https://github.com/user-attachments/assets/a22553a5-a3ae-472e-a627-139467b0bb9f" />
 
 #### Pembahasan
-<p align="justify">
+<p align="justify">Tabel user_range dibuat dengan primary key id yang diurutkan ASC, sehingga data disimpan dan dipartisi berdasarkan rentang nilai id (range sharding). Sebelumnya \timing on diaktifkan agar waktu eksekusi tiap perintah tampil. Pembuatan tabel memakan waktu sekitar 1,2 detik, sedangkan INSERT enam baris selesai dalam 34,9 ms (INSERT 0 6 menandakan 6 baris berhasil masuk). Perintah SELECT * FROM user_range menampilkan keenam baris, user range 1 sampai user range 6, dalam 19,6 ms.</p>
 
 ---
 
 <img width="792" height="380" alt="09" src="https://github.com/user-attachments/assets/f21038e4-e5bd-464a-b3d6-d2ffb45ae61d" />
 
 #### Pembahasan
-<p align="justify">
+<p align="justify">Tabel users dibuat dengan SPLIT AT VALUES ((3), (6), (9)), yang memecah data secara manual pada nilai user_id 3, 6, dan 9 sehingga terbentuk empat rentang: di bawah 3, 3 sampai 5, 6 sampai 8, dan 9 ke atas. Pembuatan tabel selesai dalam 933,9 ms, lalu INSERT enam baris berhasil dalam 23 ms. Fungsi yb_table_properties kemudian dipakai untuk membandingkan kedua tabel: user_range hanya punya 1 tablet karena dibuat tanpa pemecahan awal, sedangkan users punya 4 tablet sesuai titik split yang ditentukan. Kolom num_hash_key_columns bernilai 0 pada keduanya, tanda bahwa keduanya memakai range sharding, bukan hash. Nilai is_colocated bernilai f (false), artinya tabel tidak digabung dalam satu tablet bersama tabel lain.</p>
+
 ---
 
 <img width="534" height="364" alt="10" src="https://github.com/user-attachments/assets/6fb45c95-9f19-43c7-a1d7-9d5f39709f8a" />
 
 #### Pembahasan
-<p align="justify">
+<p align="justify">Perintah EXPLAIN (ANALYZE, DIST, COSTS OFF) dipakai untuk melihat rencana eksekusi query beserta statistik distribusinya. Hasilnya menunjukkan Seq Scan on user_range yang membaca 6 baris (rows=6) dengan waktu aktual sekitar 1,34 ms. Karena tabel user_range hanya punya 1 tablet, pembacaan cukup dilakukan dengan 1 permintaan ke storage (Storage Table Read Requests: 1, Read Ops: 1) dan memindai 6 baris, dengan waktu baca storage 1,166 ms. Waktu perencanaan hanya 0,068 ms dan total eksekusi 1,755 ms, sedangkan penggunaan memori puncak sebesar 64 kB. Seluruh nilai Catalog Read, Storage Write, dan Flush bernilai 0, tanda query ini murni membaca data tanpa menulis apa pun.</p>
+
 ---
 
 <img width="602" height="377" alt="11" src="https://github.com/user-attachments/assets/0ba2ccc5-38c2-4a8e-b894-7670dbe7b67f" />
 
 #### Pembahasan
-<p align="justify">
+<p align="justify">Query SELECT * FROM user_range WHERE id=1 dianalisis dengan EXPLAIN (ANALYZE, DIST, COSTS OFF), dan rencana eksekusinya berubah dari Seq Scan pada gambar sebelumnya menjadi Index Scan using user_range_pkey dengan kondisi id = 1. Artinya database langsung menuju baris yang dicari lewat primary key, sehingga hanya 1 baris yang dipindai (Rows Scanned: 1), bukan seluruh 6 baris. Pembacaan storage tetap 1 permintaan dengan waktu 1,190 ms, dan eksekusi query selesai dalam 1,651 ms. Waktu perencanaan lebih besar (2,189 ms) karena ada 4 Catalog Read Requests yang memakan 5,601 ms untuk memuat metadata tabel dan indeks, yang wajar terjadi pada query pertama ke tabel tersebut. Semua nilai write dan flush bernilai 0, tanda query ini hanya membaca data.</p>
+
 ---
 
 <img width="643" height="380" alt="12" src="https://github.com/user-attachments/assets/18b0d1fd-f9d9-48a9-90d6-a800ff59828e" />
 
 #### Pembahasan
-<p align="justify">
+<p align="justify">Query SELECT * FROM user_range WHERE id > 2 AND id < 6 memakai Index Scan using user_range_pkey dengan kondisi (id > 2) AND (id < 6), sehingga database hanya menelusuri rentang id 3 sampai 5 dan memindai 3 baris (rows=3), bukan seluruh isi tabel. Ini keuntungan range sharding: data yang bersebelahan tersimpan berurutan, jadi query rentang cukup 1 permintaan ke storage (Read Requests: 1) dengan waktu baca 1,154 ms. Waktu perencanaan 2,536 ms dan eksekusi 1,479 ms. Angka Catalog Read Requests yang naik menjadi 7 (10,308 ms) berasal dari pemuatan metadata, bukan dari pembacaan datanya, dan ini yang membuat total Storage Execution Time terlihat lebih besar (11,462 ms). Semua nilai write dan flush bernilai 0, tanda query hanya membaca data.</p>
+  
 ---
 
 <img width="936" height="262" alt="13" src="https://github.com/user-attachments/assets/4f0c0629-0511-481e-9ec8-55e93d4c35bf" />
 
 #### Pembahasan
-<p align="justify">
+<p align="justify">Tabel user_hash dibuat dengan PRIMARY KEY(id HASH), sehingga baris disebar ke tablet berdasarkan hasil fungsi hash dari id, bukan berdasarkan urutan nilainya. Pembuatan tabel selesai dalam 565,7 ms, lalu INSERT enam baris berhasil dalam 22,9 ms (INSERT 0 6). Perintah SELECT * FROM user_hash menampilkan urutan baris yang acak (5, 1, 6, 4, 2, 3), berbeda dengan user_range yang selalu tampil urut 1 sampai 6. Inilah ciri khas hash sharding: distribusi data merata ke seluruh tablet dan node, tetapi urutan id tidak dipertahankan sehingga query rentang menjadi kurang efisien. Waktu SELECT tercatat 14,9 ms.</p>
+
 ---
 
 <img width="531" height="353" alt="14" src="https://github.com/user-attachments/assets/4e936159-39f8-4428-98f7-4b00eaedb77d" />
 
 #### Pembahasan
 <p align="justify">
+  EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM user_hash menghasilkan Seq Scan on user_hash yang membaca seluruh 6 baris (rows=6) dengan waktu aktual sekitar 1,46 ms. Hasilnya hampir sama dengan user_range pada query tanpa filter: 1 permintaan baca ke storage (Storage Table Read Requests: 1) dengan waktu baca 1,256 ms. Waktu perencanaan hanya 0,075 ms dan total eksekusi 1,626 ms, sedangkan Catalog Read Requests bernilai 0 karena metadata tabel sudah tersimpan di cache. Semua nilai write dan flush bernilai 0, tanda query ini hanya membaca data. Karena tabel sekecil ini tidak menampakkan perbedaan performa antara hash dan range, perbedaannya baru terlihat pada query dengan filter, yaitu lookup satu id atau pencarian rentang.</p>
 ---
 
 <img width="575" height="362" alt="15" src="https://github.com/user-attachments/assets/f1c86d47-3191-49b6-bcc7-3bf4a8fa4f76" />
 
 #### Pembahasan
-<p align="justify">
+<p align="justify">Query SELECT * FROM user_hash WHERE id=1 memakai Index Scan using user_hash_pkey dengan kondisi id = 1, jadi database langsung menuju satu baris lewat primary key dan hanya memindai 1 baris (Rows Scanned: 1). Karena id di-hash, nilai id=1 dipetakan ke satu tablet tertentu, sehingga cukup 1 permintaan baca ke storage dengan waktu 1,701 ms. Waktu perencanaan hanya 0,138 ms dan total eksekusi 2,077 ms, sedangkan Catalog Read Requests bernilai 0 karena metadata sudah ada di cache. Ini cara kerja hash sharding yang paling efisien: lookup satu nilai tepat sasaran. Semua nilai write dan flush bernilai 0, tanda query ini hanya membaca data.</p>
+
 ---
 
 <img width="605" height="376" alt="16" src="https://github.com/user-attachments/assets/f7c9ec42-1b4b-4022-902b-3074854de311" />
 
 #### Pembahasan
-<p align="justify">
-
+<p align="justify">Query SELECT * FROM user_hash WHERE id>2 AND id<6 memakai Seq Scan on user_hash dengan Storage Filter: ((id > 2) AND (id < 6)), bukan Index Scan seperti pada user_range. Karena id di-hash, baris dengan nilai bersebelahan tersebar acak di tablet, sehingga primary key tidak bisa dipakai untuk menelusuri rentang. Database terpaksa membaca seluruh tabel (Rows Scanned: 6) lalu menyaring hasilnya menjadi 3 baris (rows=3). Waktu eksekusi pun naik menjadi 30,930 ms dengan waktu baca storage 25,586 ms, jauh lebih lambat dibanding query rentang pada user_range yang hanya 1,479 ms. Selisih ini akan makin besar pada tabel yang berisi jutaan baris, dan inilah kelemahan hash sharding untuk query rentang. Semua nilai write dan flush bernilai 0, tanda query hanya membaca data.</p>
 
 
 ## 4. Shutdown YugabyteDB
@@ -238,7 +270,8 @@ docker ps -a
 <img width="956" height="227" alt="17_shutdown" src="https://github.com/user-attachments/assets/7b3d23bf-b08e-4bc5-a81a-b8099d664bfe" />
 
 #### Pembahasan
-<p align="justify">
+<p align="justify">Perintah docker stop yb-node3 yb-node2 yb-node1 menghentikan ketiga node secara berurutan (node 3, 2, lalu 1), dan nama ketiganya yang tercetak satu per satu menandakan semuanya berhasil dihentikan. Hasil docker ps -a mengonfirmasi hal itu: yb-node1, yb-node2, dan yb-node3 berstatus Exited (137) 7 seconds ago. Kode 137 muncul karena container dihentikan paksa dengan sinyal kill setelah batas waktu berhenti normal terlewati, dan ini umum terjadi pada container YugabyteDB, jadi bukan tanda kerusakan. Dua container lain di daftar (nifty_darwin dan determined_germain) adalah container lama dari project berbeda yang sudah berhenti sejak beberapa minggu lalu, tidak berkaitan dengan cluster ini. Cluster bisa dinyalakan lagi dengan docker start yb-node1 yb-node2 yb-node3, dan data tetap ada selama container tidak dihapus dengan docker rm.</p>
+
 ---
 
 # TUGAS
@@ -249,9 +282,16 @@ https://github.com/mexidasalaku-art/My_Certificate/tree/main/Sertifikat
 
 ---
 # KESIMPULAN
-<p align="justify">
+<p align="justify">Dari praktikum ini saya belajar cara kerja basis data terdistribusi dengan YugabyteDB. Instalasinya lewat Docker, lalu saya membuat kluster tiga node (yb-node1, yb-node2, yb-node3) di jaringan yb-net dan mengatur data placement dengan fault tolerance zone. Karena ketiga node ada di zona yang berbeda, kluster tetap bisa jalan walaupun satu zona mati. Di pengujian range sharding, tabel dengan primary key ASC menyimpan datanya berurutan, dan dengan SPLIT AT VALUES tabelnya terpecah jadi empat tablet. Hasil EXPLAIN menunjukkan kueri satu id maupun rentang memakai Index Scan, jadi hanya baris yang dibutuhkan yang dibaca. Pada hash sharding, data disebar berdasarkan nilai hash sehingga urutan id tidak terjaga. Pencarian satu id tetap cepat, tetapi kueri rentang jadi Seq Scan yang membaca semua baris dulu baru difilter, dan waktunya jauh lebih lama. Jadi pemilihan jenis sharding dan primary key harus disesuaikan dengan pola kueri: range cocok untuk data berurutan dan pencarian rentang, sedangkan hash cocok kalau yang dipentingkan adalah distribusi data yang merata. Dashboard YugabyteDB juga berguna untuk memantau kondisi node dan tablet selama pengujian.</p>
+
 ---
 # REFERENSI
+1. Corbett, J. C., Dean, J., Epstein, M., Fikes, A., Frost, C., Furman, J. J., ... Woodford, D. (2013). Spanner: Google's globally distributed database. ACM Transactions on Computer Systems, 31(3), Article 8. https://doi.org/10.1145/2491245
+2. DeCandia, G., Hastorun, D., Jampani, M., Kakulapati, G., Lakshman, A., Pilchin, A., ... Vogels, W. (2007). Dynamo: Amazon's highly available key-value store. Proceedings of the 21st ACM Symposium on Operating Systems Principles, 205-220. https://doi.org/10.1145/1294261.1294281
+3. Ongaro, D., & Ousterhout, J. (2014). In search of an understandable consensus algorithm. Proceedings of the 2014 USENIX Annual Technical Conference, 305-319. https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro
+4. Pachot, F. (n.d.). How does YugabyteDB's two-layer architecture work? Yugabyte Blog. https://www.yugabyte.com/blog/distributed-sql-yugabytedb-two-layer-architecture/
+5. Silberschatz, A., Korth, H. F., & Sudarshan, S. (2019). Database system concepts (7th ed.). McGraw-Hill Education.
+6. Yugabyte. (n.d.). Distributed PostgreSQL on a Google Spanner architecture: Storage layer. Yugabyte Blog. https://www.yugabyte.com/blog/distributed-postgresql-on-a-google-spanner-architecture-storage-layer/
 
 
 
