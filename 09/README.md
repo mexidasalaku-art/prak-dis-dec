@@ -5,7 +5,7 @@
 | --- | --- |
 | **Mata Kuliah** | Praktikum Sistem Terdistribusi dan Terdesentralisasi | 
 | **Topik** | Arsitektur Microservices untuk Sistem Terdistribusi:GraphQL dan gRPC |
-| **Nama** | Yesaya Mexi Dasalaku |
+| **Nama** | Yesaya Mexi Dasalaku | 
 | **NIM** | 255410029 | 
 | **Kelas** | IF-1 |
 
