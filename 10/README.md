@@ -48,10 +48,12 @@ Data terdistribusi berarti data ditempatkan di beberapa komputer yang saling ter
 <img width="869" height="425" alt="00" src="https://github.com/user-attachments/assets/80fb6938-21fb-4613-b6d9-de81535d79bf" />
 
 #### Pembahasan
+<p align="justify">Halaman "Get started" di situs YugabyteDB ini menjadi titik awal praktikum. Opsi Docker dipilih (kotaknya ter-highlight) karena instalasi di Windows berjalan lewat container. Bagian "DB Server" di bawahnya berisi perintah docker pull untuk mengunduh image dan docker run untuk menjalankannya, dengan port 7000, 9000, 15433, 5433, dan 9042 yang dibuka ke komputer host. Dropdown di kanan atas masih menampilkan versi V2026.1 (STS), sedangkan praktikum ini memakai versi LTS 2025.2.3.0-b149. Kalau laporanmu menyebut LTS, ganti dropdown ke LTS lalu ambil ulang screenshot-nya supaya sesuai.</p>
 
 <img width="959" height="233" alt="0" src="https://github.com/user-attachments/assets/3a233ead-5648-4945-bd55-a510bdfadcb4" />
 
 #### Pembahasan
+<p align="justify">Image YugabyteDB LTS 2025.2.3.0-b149 diunduh lewat docker pull, dan statusnya Image is up to date, artinya image sudah ada di komputermu. Perintah docker run lalu menjalankan satu container bernama yugabyte dengan membuka port 7000, 9000, 15433, 5433, dan 9042, dan kode panjang di bawahnya adalah ID container tersebut. Hasil docker ps menunjukkan container itu berstatus Up 20 seconds, dengan semua port terpetakan ke komputer host. Ini pengujian instalasi awal dengan satu node, sebelum kluster tiga node (yb-node1, yb-node2, yb-node3) dibuat pada tahap berikutnya. Container yugabyte memakai port yang sama dengan yb-node1, jadi sebelum menjalankan yb-node1 container ini harus dihentikan dengan docker stop yugabyte, atau sebaiknya dihapus dengan docker rm yugabyte.</p>
 
 
 ## 1. Instalasi
