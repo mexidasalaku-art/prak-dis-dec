@@ -91,6 +91,23 @@ docker exec yb-node3 bin/yugabyted status --base_dir=/home/yugabyte/var/node3
 
 #### Pembahasan
 
+### Data placement
+Atur data_placement dengan penempatan utama di node 1:
+
+```python
+docker exec yb-node1 bin/yugabyted configure data_placement --base_dir=/home/yugabyte/var/node1 --fault_tolerance=zone
+```
+
+<img width="920" height="126" alt="05" src="https://github.com/user-attachments/assets/daaaafdc-490a-4935-a79d-3de47be9c683" />
+
+#### Pembahasan
+
+Membuka UI web : http://localhost:15433
+
+<img width="957" height="452" alt="06_UI web" src="https://github.com/user-attachments/assets/b3f9c100-0fba-477f-9c10-aa296622ad99" />
+
+#### Pembahasan
+
 
 ## 3. 
 ## 4.
