@@ -24,7 +24,7 @@
 
 Langkah awal adalah memastikan Python sudah terpasang dengan menjalankan perintah `python --version` di Command Prompt. Hasilnya menunjukkan **Python 3.13.0**, sehingga lingkungan pemrograman dinyatakan siap dipakai untuk praktikum.
 
-![Pengecekan versi Python](images/gambar_01.png)
+[Pengecekan versi Python](images/gambar_01.png)
 
 ### Gambar 2 — Percobaan Hash SHA-256 dengan hashlib
 
