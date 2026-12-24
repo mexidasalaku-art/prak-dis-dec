@@ -109,10 +109,12 @@ python3 simple_chat.py
 <img width="592" height="235" alt="02" src="https://github.com/user-attachments/assets/fc5e85b2-baf3-4203-993a-7cc4a807d0b8" />
 
 #### Pembahasan
+<p align="justify">Berdasarkan hasil percobaan, node pertama membuka port 5001 sebagai server lalu terhubung sebagai client ke node kedua pada port 5002 melalui localhost, yang ditandai dengan pesan "Sukses terhubung!". Node kedua kemudian terhubung balik ke node pertama, terlihat dari alamat peer 127.0.0.1 dengan port 65487, yaitu port sementara yang dipilih otomatis oleh sistem operasi di sisi pengirim. Setelah kedua koneksi terbentuk, node pertama mengirim pesan "halo dari peer 1" dan menerima balasan "halo dari peer 2" dengan awalan [Peer]:. Hal ini menunjukkan bahwa setiap node dapat berperan sebagai server sekaligus client, sehingga keduanya dapat bertukar pesan secara langsung tanpa server pusat, dengan bantuan thread yang memungkinkan program menerima pesan sambil menunggu pengguna mengetik.</p>
 
 <img width="518" height="243" alt="03" src="https://github.com/user-attachments/assets/8b96b117-64cf-457d-b9b9-bad63c5f941f" />
 
 #### Pembahasan
+<p align="justify">Berdasarkan hasil percobaan pada node kedua, program membuka port 5002 sebagai server dan menerima koneksi dari node pertama yang beralamat 127.0.0.1 dengan port sementara 51013. Node kedua kemudian berperan sebagai client dengan menghubungi port 5001 melalui localhost hingga muncul pesan "Sukses terhubung!", lalu menerima pesan "halo dari peer 1" dan membalas dengan "halo dari peer 2". Pesan [SERVER] yang muncul di tengah pengisian IP target terjadi karena penerima koneksi berjalan pada thread terpisah, sehingga dapat bekerja sementara program menunggu masukan pengguna. Hal ini menunjukkan bahwa setiap node dapat menjadi server sekaligus client dan bertukar pesan dua arah secara langsung tanpa server pusat.</p>
 
 ### 2. Jelaskan bagian dalam program tersebut yang digunakan untuk:
 
