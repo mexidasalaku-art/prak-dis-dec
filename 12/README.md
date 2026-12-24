@@ -71,7 +71,7 @@ if __name__ == "__main__":
     port_lokal = int(input("Masukkan PORT LOKAL untuk server Anda (contoh: 5001): "))
     thread_server = threading.Thread(target=terima_pesan, args=(port_lokal,))
     thread_server.daemon = True
-    thread_server.start()
+    thread_server.start() 
     time.sleep(1)
     print("\n--- Konfigurasi Hubungan ke Peer Lain ---")
     ip_target = input("Masukkan IP TARGET (Peer tujuan, contoh: 192.168.1.10 atau localhost): ")
