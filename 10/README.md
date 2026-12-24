@@ -296,7 +296,7 @@ https://github.com/mexidasalaku-art/My_Certificate/tree/main/Sertifikat
 6. Yugabyte. (n.d.). Distributed PostgreSQL on a Google Spanner architecture: Storage layer. Yugabyte Blog. https://www.yugabyte.com/blog/distributed-postgresql-on-a-google-spanner-architecture-storage-layer/
 
 
-
+ 
 
 
 
