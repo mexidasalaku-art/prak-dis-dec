@@ -236,6 +236,7 @@ notepad dht.py
 <img width="722" height="337" alt="05" src="https://github.com/user-attachments/assets/1feb0ad9-64e1-4ba9-a696-fde618a1a3ea" />
 
 #### Pembahasan
+<p align="justify">Berdasarkan hasil program, tiga node memperoleh ID dari hash namanya, yaitu Node C (92), Node A (129), dan Node B (217), lalu tersusun dalam lingkaran DHT menurut urutan ID tersebut. Setiap file disimpan pada node pertama yang ID-nya sama atau lebih besar daripada Key ID file, sehingga tugas_jaringan.pdf (115) dan foto_makrab.jpg (124) disimpan di Node A, sedangkan source_code.py (159) disimpan di Node B. Pada saat pencarian, perhitungan yang sama digunakan untuk mengarahkan permintaan langsung ke node penyimpan, sehingga tugas_jaringan.pdf dan source_code.py berhasil ditemukan. Sebaliknya, praktikum.py (68) diarahkan ke Node C tetapi gagal ditemukan karena file tersebut tidak pernah disimpan. Hasil ini menunjukkan bahwa DHT dapat menentukan lokasi data melalui nilai hash tanpa memerlukan server pusat.</p>
 
 ### 2. Penjelasan singkat, apa yang dilakukan oleh program tersebut!
 
@@ -249,10 +250,12 @@ notepad dht.py
 <img width="587" height="388" alt="06" src="https://github.com/user-attachments/assets/19466356-f2ea-4969-b0f7-1035d2f2ef1b" />
 
 #### Pembahasan
+<p align="justify">Ini tampilan halaman FreeBSD di situs FOSS Torrents. Untuk sampai ke sini bisa lewat menu Distributions, lalu BSD Distros, kemudian pilih FreeBSD. Situs ini memang menyediakan file torrent untuk berbagai sistem operasi dan software gratis. Di halaman tersebut terlihat tanggal 15 Desember 2026, beserta jumlah orang yang melihat (28.556) dan jumlah unduhan (45.925). Dari halaman inilah saya mengambil file .torrent untuk dipakai pada praktikum.</p>
 
 <img width="563" height="379" alt="07" src="https://github.com/user-attachments/assets/333344cc-677c-42c6-9cdd-e9bf359893c5" />
 
 #### Pembahasan
+<p align="justify">Setelah halaman digulir ke bawah, muncul daftar FreeBSD 15.2 untuk amd64. Ada tiga pilihan yang terlihat, yaitu Boot Only (526 MiB), Disc (1,3 GiB), dan DVD (4,4 GiB). Saya memilih Boot Only karena ukurannya paling kecil, lalu menekan tombol torrent untuk mengunduh filenya. File ISO-nya sendiri tidak saya unduh, karena program hanya perlu membaca informasi yang ada di dalam file .torrent.</p>
 
 read_torrent.py
 ```python
@@ -290,6 +293,7 @@ if __name__ == "__main__":
 <img width="263" height="223" alt="09" src="https://github.com/user-attachments/assets/a66c1b9a-fb9f-4c97-8b7d-e778822a274a" />
 
 #### Pembahasan
+<p align="justify">Program tersebut digunakan untuk membaca dan menganalisis metadata dari sebuah file .torrent dengan memanfaatkan beberapa modul Python, yaitu sys, bcoding, dan hashlib. Fungsi baca_metadata_torrent() bertugas membuka file torrent dalam mode biner, kemudian mengambil informasi seperti URL tracker, nama file, ukuran file, ukuran setiap piece, nilai Info Hash, serta jumlah keseluruhan piece. Program juga dilengkapi dengan penanganan kesalahan menggunakan try-except untuk menampilkan pesan apabila file tidak ditemukan atau terjadi kesalahan saat proses pembacaan. Selain itu, penggunaan sys.argv memungkinkan pengguna memasukkan nama file torrent melalui terminal sehingga file yang dianalisis dapat diganti tanpa harus mengubah kode program.</p>
 
 ## Tugas 3
 ### 1. Jalankan program tersebut
@@ -348,7 +352,6 @@ if __name__ == "__main__":
 ```
 <img width="252" height="218" alt="image" src="https://github.com/user-attachments/assets/d43df72f-2dcd-4beb-9d40-2668375e3b81" />
 
-#### Pembahasan
 
 jalankan kode dibawah ini;
 
@@ -359,7 +362,7 @@ python3 read_torrent.py linuxmint-22.3-cinnamon-64bit.iso.torrent
 <img width="947" height="124" alt="image" src="https://github.com/user-attachments/assets/70cc0466-7c42-456c-a9d7-8a1d901ba056" />
 
 #### Pembahasan
-
+<p align="justify">Pada tahap ini, program berhasil dijalankan melalui terminal dengan memasukkan nama file FreeBSD-15.2-RELEASE-amd64-bootonly.iso.torrent sebagai argumen. Program kemudian membaca dan menampilkan informasi metadata dari file torrent tersebut, meliputi URL tracker udp://fosstorrents.com:6969/announce, nama file ISO, ukuran file sebesar 551.546.880 bytes, serta ukuran setiap piece sebesar 262.144 bytes. Selain itu, program berhasil menghasilkan nilai Info Hash menggunakan algoritma SHA-1 dan menghitung jumlah keseluruhan sebanyak 2.104 pieces. Hasil tersebut menunjukkan bahwa proses pembacaan dan analisis metadata torrent berhasil dilakukan sesuai dengan fungsi program yang telah dibuat.</p>
 
 ---
 # KESIMPULAN
