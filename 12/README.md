@@ -84,16 +84,66 @@ if __name__ == "__main__":
 
 #### Pembahasan
 
-##
-##
-##
-##
-##
-##
-
 ---
 
-# TUGAS
+# TUGAS 1
+## 1. Jalankan program tersebut sehingga muncul chat antar node satu dengan node lainnya. SIla bereksperimen dengan cara menjalankan program tersebut. Capture hasilnya dan masukkan dalam laporan.
+
+```python
+python3 simple_chat.py
+```
+
+#### Pembahasan
+<p align="justify">Pada langkah ini, perintah python3 simple_chat.py digunakan untuk menjalankan program Simple Chat melalui terminal. Perintah tersebut berfungsi untuk mengeksekusi file Python bernama simple_chat.py sehingga program dapat berjalan dan digunakan untuk melakukan komunikasi sederhana antara pengguna. Setelah program berhasil dijalankan, pengguna dapat memasukkan pesan dan melihat respons yang diberikan oleh program sesuai dengan kode yang telah dibuat.</p>
+
+<img width="592" height="235" alt="02" src="https://github.com/user-attachments/assets/fc5e85b2-baf3-4203-993a-7cc4a807d0b8" />
+
+#### Pembahasan
+
+<img width="518" height="243" alt="03" src="https://github.com/user-attachments/assets/8b96b117-64cf-457d-b9b9-bad63c5f941f" />
+
+#### Pembahasan
+
+## 2. 
+#### a. Membuka Port
+Port untuk menerima pesan dibuka di fungsi terima_pesan. Program memasang port lokal yang dimasukkan pengguna, membuatnya siap menunggu koneksi, lalu menerima koneksi dari peer.
+```python
+server_socket.bind(('0.0.0.0', port_saya))
+server_socket.listen(1)
+koneksi, alamat_peer = server_socket.accept()
+```
+Untuk mengirim pesan, program menghubungi port milik peer di fungsi kirim_pesan. Port lokal di sisi pengirim dipilih otomatis oleh sistem operasi.
+```python
+client_socket.connect((ip_tujuan, port_tujuan))
+```
+
+#### b. Menerima pesan
+<p align="justify">Pesan yang masuk dibaca berulang kali, maksimal 1024 byte sekali baca. Data byte tersebut diubah menjadi teks lalu ditampilkan dengan awalan [Peer]:. Jika data kosong, berarti peer telah memutuskan koneksi.</p>
+
+```python
+while True:
+    data = koneksi.recv(1024)
+    if not data:
+        print("\n[SERVER] Peer memutuskan koneksi.", file=sys.stderr)
+        break
+    print(f"\n[Peer]: {data.decode('utf-8')}")
+```
+
+#### c. Mengirim pesan
+Teks yang diketik pengguna diubah menjadi byte, lalu dikirim seluruhnya ke peer. Proses ini berulang sampai pengguna mengetik keluar.
+```python
+while True:
+    pesan = input()
+    if pesan.lower() == 'keluar':
+        break
+    client_socket.sendall(pesan.encode('utf-8'))
+```
+
+
+# TUGAS 2
+# TUGAS 3
+
+##
 
 
 ---
