@@ -78,7 +78,8 @@ if __name__ == "__main__":
     port_target = int(input("Masukkan PORT TARGET (Port server peer tujuan): "))
     kirim_pesan(ip_target, port_target)
     print("\nProgram Selesai.")
-    ```
+```
+
 <img width="370" height="407" alt="image" src="https://github.com/user-attachments/assets/e78ccf81-777d-4324-a6f4-d8bd4b9a3832" />
 
 #### Pembahasan
